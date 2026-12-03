@@ -84,6 +84,22 @@ h2{font:700 21px/1.2 Unbounded,sans-serif;margin:6px 4px 10px}
 .spr{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #1c2640}.spr:last-of-type{border-bottom:0}
 .uth{width:74px;height:50px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line)}
 .nm2{font-weight:800;font-size:14px}
+.u{color:var(--up)!important}.d{color:var(--dn)!important}
+.tkb{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 11px Unbounded,Arial;border:1px solid;flex:none}
+.lst{padding:4px 12px}.ar{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1c2640}.ar:last-child{border-bottom:0}
+.msp{width:70px;height:30px;flex:none}
+.pf .pfv{font:800 24px Unbounded,Arial;margin:2px 0 4px}
+.dn{display:flex;flex-direction:column;align-items:center;gap:4px}.dn svg{width:92px;height:92px}
+.lgs{font-size:10.5px;color:var(--mut);min-width:84px}.lg{display:flex;align-items:center;gap:5px}.lg i{width:8px;height:8px;border-radius:2px;display:inline-block}.lg b{margin-left:auto;color:var(--ink)}
+.bw{display:flex;gap:10px;margin-top:10px}.bw>div{flex:1;background:#121a2e;border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}
+.wave{border-radius:14px;padding:10px 12px;margin-bottom:10px;display:flex;flex-direction:column;gap:2px;font-size:13px}.wave b{font-size:15px}
+.wave.u{background:#10304a;border:1px solid #4cc3ff66}.wave.d{background:#3a1820;border:1px solid #ff6b6b66}.wave span{color:var(--mut)}
+.nws .nw{display:flex;gap:10px;padding:8px 0;border-top:1px solid #1c2640;font-size:13.5px}.nws .nw>span{font-size:14px;margin-top:1px}
+.dpx{display:flex;align-items:baseline;gap:10px;margin:12px 0 10px}.dpv{font:800 30px Unbounded,Arial;transition:color .4s}.dch{font-weight:800;font-size:14px}
+.dpv.fu{animation:fu .8s}.dpv.fd{animation:fd .8s}@keyframes fu{0%{color:var(--up)}100%{color:var(--ink)}}@keyframes fd{0%{color:var(--dn)}100%{color:var(--ink)}}
+.chw{background:#0f1729;border:1px solid var(--line);border-radius:14px;padding:6px 4px;margin-bottom:10px}.cch{width:100%;height:auto;display:block}
+.nwb{border-radius:12px;padding:9px 11px;margin-bottom:10px;font-size:13.5px;font-weight:700}.nwb.u{background:#10304a}.nwb.d{background:#3a1820}
+.stats3{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stats3 .st{background:#121a2e;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.stats3 .st>div:last-child{font-weight:800;font-size:14px}
 .btn.red{background:var(--dn);box-shadow:0 4px 0 #a8353a}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.btns .btn{flex:1}.btns.col{flex-direction:column}
 .bar{height:7px;background:var(--card2);border-radius:9px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),#7aa4ff);border-radius:9px;transition:width .3s}
@@ -399,7 +415,7 @@ if(!S||typeof S.m!=='number')S=fresh();
 S=Object.assign(fresh(),S);S.q=1;[['cinema',1e8],['hotel',4e8],['plant',16e8]].forEach(([k,c])=>{const l=S.biz[k];if(l){S.m+=c*(1.15**l-1)/.15*.5+(S.mg[k]?c*60*.5:0);delete S.biz[k];delete S.mg[k];delete S.tax[k];delete S.tinc[k]}});Object.keys(S.biz).forEach(k=>{if(S.biz[k]>100)S.biz[k]=100});S.tap=Math.min(S.tap,15);if(!S.exv5){Object.keys(S.biz).forEach(k=>{S.ex[k]=Math.floor(S.biz[k]/5)-(S.exT[k]?1:0)});S.exv5=1}Object.keys(S.biz).forEach(k=>{if(S.ex[k]===undefined)S.ex[k]=Math.floor(S.biz[k]/5)});
 let PX=S.px||Object.fromEntries(STK.map(s=>[s.id,[s.p]]));STK.forEach(s=>{if(!PX[s.id]||(!S.pxV2&&s.k==='c'&&s.p<5))PX[s.id]=[s.p]});S.pxV2=1;
 function seedPX(){STK.forEach(s=>{const a=PX[s.id];if(a.length>=30)return;let p=a[0];const h=[];for(let i=0;i<40-a.length;i++){p=Math.max(s.p*.3,p/(1+(Math.random()*2-1)*s.v));h.unshift(p)}PX[s.id]=h.concat(a)})}seedPX();Object.values(S.st).forEach(h=>{h.n=Math.floor(h.n)});Object.keys(S.st).forEach(k=>{if(!S.st[k].n)delete S.st[k]});
-const save=()=>{S.last=Date.now();S.px=PX;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{S.last=Date.now();S.px=PX;S.cd=CD;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------- ФОРМУЛИ ---------- */
 const $=id=>document.getElementById(id);
@@ -770,19 +786,84 @@ function dealCard(){const d=S.deal;if(!d&&!S.debt)return'';
  if(d&&d.t==='loan')return`<div class="card deal"><div class="row">${ico('bank','#b8932a')}<div class="grow"><div class="nm">Позика інвестора</div><div class="sub">Повернути <em>${fmt(d.back)}</em> через <em id="dealT">${mmss(d.until-Date.now())}</em></div></div></div></div>`;
  return`<div class="card deal"><div class="row">${ico('bank','#c0394b')}<div class="grow"><div class="nm">Борг інвестору</div><div class="sub">Залишилось <em id="debtV">${fmt(S.debt)}</em> — половина доходу йде на погашення</div></div></div></div>`}
 
+/* ---------- СВІЧКИ, НОВИНИ, ХВИЛІ, ДИВІДЕНДИ ---------- */
+const DY={NOVA:.005,GRN:.01,MED:.012,AUTO:.008,FOOD:.015,SKYJ:.008,ORBK:.015,PIXL:.005,OCEN:.01,AURM:.008};
+const MIN=60e3,HR=3600e3,r5=x=>+x.toPrecision(5);
+let CD=S.cd||{},TF='m';const TR={};
+function cStep(s,p,vol){return Math.max(s.p*.15,p*(1+(Math.random()*2-1)*vol)+(s.p-p)*.04)}
+function genC(s,n,vol,start){let p=start,a=[];for(let i=0;i<n;i++){const o=p;let h=p,l=p;for(let k=0;k<4;k++){p=cStep(s,p,vol/2);h=Math.max(h,p);l=Math.min(l,p)}a.push([o,h,l,p].map(r5))}return a}
+function genBack(s,n,vol,end){const a=genC(s,n,vol,s.p*(.85+Math.random()*.3)),k=end/a[a.length-1][3];return a.map(c=>c.map(x=>r5(x*k)))}
+const vM=s=>s.v*2.5,vH=s=>Math.min(.35,s.v*5);
+function initCD(){const now=Date.now(),mi=Math.floor(now/MIN),hi=Math.floor(now/HR);
+ STK.forEach(s=>{let c=CD[s.id];
+  if(!c||!c.m||!c.h){CD[s.id]={m:genBack(s,60,vM(s),price(s.id)),h:genBack(s,168,vH(s),price(s.id)),mi,hi};return}
+  const gh=Math.min(168,hi-c.hi);if(gh>0){c.h=c.h.concat(genC(s,gh,vH(s),c.h[c.h.length-1][3])).slice(-168);c.hi=hi}
+  const last=c.h[c.h.length-1][3],gm=mi-c.mi;
+  if(gm>=60||gh>0){c.m=genBack(s,60,vM(s),last);c.mi=mi}else if(gm>0){c.m=c.m.concat(genC(s,gm,vM(s),c.m[c.m.length-1][3])).slice(-60);c.mi=mi}
+  const np=c.m[c.m.length-1][3];if(Math.abs(np/price(s.id)-1)>1e-9){PX[s.id].push(np);if(PX[s.id].length>60)PX[s.id].shift()}})}
+function cTick(s,p){const c=CD[s.id];if(!c)return;const now=Date.now(),mi=Math.floor(now/MIN),hi=Math.floor(now/HR);
+ const up=(arr,idx,key,max)=>{if(idx!==c[key]){arr.push([p,p,p,p].map(r5));c[key]=idx;if(arr.length>max)arr.shift()}else{const x=arr[arr.length-1];x[1]=r5(Math.max(x[1],p));x[2]=r5(Math.min(x[2],p));x[3]=r5(p)}};
+ up(c.m,mi,'mi',60);up(c.h,hi,'hi',168)}
+function cands(id,tf){const c=CD[id];if(tf==='m')return c.m;if(tf==='d')return c.h.slice(-24);
+ const a=[],h=c.h;for(let i=h.length%4;i<h.length;i+=4){const g=h.slice(i,i+4);a.push([g[0][0],Math.max(...g.map(x=>x[1])),Math.min(...g.map(x=>x[2])),g[g.length-1][3]])}return a}
+const chg=(id,tf)=>{const a=cands(id,tf);return (price(id)/a[0][0]-1)*100};
+function drift(s){let d=0;const t=TR[s.id],w=S.wave,now=Date.now();if(t&&now<t.until)d+=t.d;
+ if(w&&now<w.until){if(w.k==='bull')d+=.0015;if(w.k==='bear')d-=.0015;if(w.k==='pump'&&s.k==='c')d+=.004;if(w.k==='crash'&&s.k==='c')d-=.006}return d}
+const NWS={sp:['{n} уклала великий контракт','{n} показала рекордний прибуток','Аналітики радять купувати {n}','{n} виходить на нові ринки','Інвестори активно скуповують {n}'],
+ sn:['{n}: скандал з керівництвом','{n} відкликає частину продукції','Прибуток {n} виявився нижчим за прогноз','Аналітики радять продавати {n}','{n} втратила великого клієнта'],
+ cp:['Великий фонд купив {n}','{n} додали на популярну біржу','Відома компанія приймає {n} як оплату','«Кити» скуповують {n}'],
+ cn:['Біржу зламали — власники {n} панікують','Регулятори обмежують {n}','Великий власник продає {n}','У {n} знайшли вразливість']};
+function newsTick(){const now=Date.now();if(!S.nextNews){S.nextNews=now+90e3;return}if(now<S.nextNews||document.hidden)return;
+ S.nextNews=now+(180+Math.random()*180)*1e3;const s=STK[Math.floor(Math.random()*STK.length)],up=Math.random()<.5,
+ L=NWS[(s.k==='c'?'c':'s')+(up?'p':'n')],txt=L[Math.floor(Math.random()*L.length)].replace('{n}',s.k==='c'?s.n+' ('+s.t+')':s.n),
+ mag=(s.k==='c'?.006:.003)+Math.random()*(s.k==='c'?.006:.003),dur=(120+Math.random()*120)*1e3;
+ TR[s.id]={d:up?mag:-mag,until:now+dur};S.news=[{id:s.id,t:txt,up,at:now}].concat(S.news||[]).slice(0,12);
+ if(S.inv||tab==='inv')notify('Новини ринку',txt+(up?' — ціна може піти вгору':' — ціна може піти вниз'),[['Відкрити','nwo','']],8000);
+ if(tab==='inv'&&!DET)render()}
+const WV={bull:['Бичачий ринок','Акції та крипта поступово ростуть',8],bear:['Ведмежий ринок','Акції та крипта поступово дешевшають',8],pump:['Крипто-ралі','Криптовалюти стрімко ростуть',3],crash:['Крах крипти','Криптовалюти обвалюються',3]};
+function waveTick(){const now=Date.now(),w=S.wave;if(w&&now>=w.until){S.wave=null;S.nextWave=now+(20+Math.random()*20)*60e3;if(tab==='inv'&&!DET)render();return}
+ if(w)return;if(!S.nextWave){S.nextWave=now+(10+Math.random()*10)*60e3;return}if(now<S.nextWave||document.hidden)return;
+ const ks=['bull','bear','pump','crash'],k=ks[Math.floor(Math.random()*4)];S.wave={k,until:now+WV[k][2]*60e3};
+ if(S.inv||tab==='inv')notify(WV[k][0],WV[k][1]+' — це триватиме ~'+WV[k][2]+' хв.',[['До інвестицій','tinv','']],8000);if(tab==='inv'&&!DET)render()}
+const divRate=()=>STK.reduce((a,s)=>a+(S.st[s.id]?.n||0)*price(s.id)*(DY[s.id]||0),0);
+function divTick(dt){S.divA=(S.divA||0)+divRate()*dt/3600;if(!S.divT)S.divT=Date.now()+HR;
+ if(Date.now()>=S.divT){S.divT=Date.now()+HR;if(S.divA>=.01){const v=S.divA;S.divA=0;earn(v);S.divTot=(S.divTot||0)+v;notify('Дивіденди','Твої акції виплатили '+fmt(v)+'.',null,5000);snd('sell')}}}
+const TKC=['#3d7bff','#e8b84a','#4cc3ff','#ff6b6b','#a78bfa','#f59e0b','#22d3ee','#f472b6'];
+const tkc=id=>TKC[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%TKC.length];
+const tkb=s=>`<div class="tkb" style="background:${tkc(s.id)}22;color:${tkc(s.id)};border-color:${tkc(s.id)}55">${(s.t||s.id).slice(0,3)}</div>`;
+const volL=v=>v<.016?'низька':v<.03?'середня':v<.08?'висока':'дуже висока';
+function chartSVG(id,tf){const a=cands(id,tf),W=340,H=200,PR=52,n=a.length,cw=(W-PR-4)/n;
+ let mx=Math.max(...a.map(c=>c[1])),mn=Math.min(...a.map(c=>c[2]));const pd=(mx-mn||mx*.01)*.08;mx+=pd;mn-=pd;const y=v=>((mx-v)/(mx-mn)*(H-10)+5).toFixed(1);
+ const ly0=+y(price(id));let g='';for(let i=0;i<=3;i++){const v=mn+(mx-mn)*i/3,yy=y(v);g+=`<line x1="0" x2="${W-PR}" y1="${yy}" y2="${yy}" stroke="#2a3a5a" stroke-width="1"/>`+(Math.abs(yy-ly0)<16?'':`<text x="${W-PR+4}" y="${+yy+4}" fill="#93a0bd" font-size="10">${pf(v)}</text>`)}
+ let c='';a.forEach((k,i)=>{const[o,h,l,cl]=k,x=(i+.5)*cw+2,u=cl>=o,col=u?'var(--up)':'var(--dn)',top=y(Math.max(o,cl)),bh=Math.max(1.2,y(Math.min(o,cl))-top);
+  c+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${y(h)}" y2="${y(l)}" stroke="${col}" stroke-width="1"/><rect x="${(x-cw*.32).toFixed(1)}" y="${top}" width="${Math.max(1,cw*.64).toFixed(1)}" height="${bh.toFixed(1)}" rx="1" fill="${col}"/>`});
+ const lp=price(id),ly=y(lp);
+ return `<svg viewBox="0 0 ${W} ${H}" class="cch">${g}${c}<line x1="0" x2="${W-PR}" y1="${ly}" y2="${ly}" stroke="#e8b84a" stroke-dasharray="4 4" stroke-width="1"/><rect x="${W-PR+1}" y="${ly-9}" width="${PR-1}" height="18" rx="5" fill="#e8b84a"/><text x="${W-PR+4}" y="${+ly+4}" fill="#1a1200" font-size="10" font-weight="800">${pf(lp)}</text></svg>`}
+function donut(){const H=STK.filter(s=>S.st[s.id]?.n).map(s=>({s,v:S.st[s.id].n*price(s.id)})).sort((a,b)=>b.v-a.v),T=H.reduce((a,x)=>a+x.v,0);
+ if(!T)return'';const C=2*Math.PI*38;let off=0,seg='';H.forEach((x,i)=>{x.c=TKC[i%TKC.length];const L=x.v/T*C;seg+=`<circle r="38" cx="50" cy="50" fill="none" stroke="${x.c}" stroke-width="14" stroke-dasharray="${L.toFixed(2)} ${(C-L).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`;off+=L});
+ const lg=H.slice(0,4).map(x=>`<div class="lg"><i style="background:${x.c}"></i>${x.s.t||x.s.id}<b>${Math.round(x.v/T*100)}%</b></div>`).join('')+(H.length>4?`<div class="lg"><i style="background:#93a0bd"></i>інше<b>${Math.round(H.slice(4).reduce((a,x)=>a+x.v,0)/T*100)}%</b></div>`:'');
+ return `<div class="dn"><svg viewBox="0 0 100 100" style="transform:rotate(-90deg)"><circle r="38" cx="50" cy="50" fill="none" stroke="#1c2640" stroke-width="14"/>${seg}</svg><div class="lgs">${lg}</div></div>`}
 function spark(id){const a=PX[id],mn=Math.min(...a),mx=Math.max(...a),r=mx-mn||1;
  return 'M'+a.map((p,i)=>`${(i/(Math.max(a.length-1,1))*300).toFixed(1)},${(42-(p-mn)/r*38).toFixed(1)}`).join('L')}
 let invCat='s';
-function rInv(){const pv=STK.reduce((a,s)=>a+(S.st[s.id]?.n||0)*price(s.id),0),own=k=>STK.filter(s=>s.k===k&&S.st[s.id]?.n).length;
- let html=`<h2>Інвестиції</h2><div class="seg"><button data-act="ic" data-id="s" class="${invCat==='s'?'on':''}">Акції${own('s')?' · '+own('s'):''}</button><button data-act="ic" data-id="c" class="${invCat==='c'?'on':''}">Криптовалюта${own('c')?' · '+own('c'):''}</button></div>
- <p class="hint">${invCat==='s'?'Акції компаній: ціни змінюються спокійно.':'Криптовалюта: ціни скачуть сильно — можна швидко заробити або втратити.'} Ціна вказана за 1 шт і оновлюється кожні 2 секунди. Портфель: <b id="pv">${fmt(pv)}</b></p>`;
- STK.filter(s=>s.k===invCat).forEach(s=>{html+=`<div class="card"><div class="row"><div class="grow"><div class="nm">${s.n} <span class="sub">${s.t||s.id}</span></div><div class="sub">${s.d} · <span id="sh-${s.id}"></span></div></div>
-  <div class="px"><div id="sp-${s.id}"></div><div class="sub ch" id="sc-${s.id}"></div></div></div>
-  <svg class="spark" viewBox="0 0 300 46" preserveAspectRatio="none"><path id="sa-${s.id}" fill="var(--up)" opacity=".15" d="${spark(s.id)}L300,46L0,46Z"/><path id="sv-${s.id}" fill="none" stroke="var(--up)" stroke-width="2.5" vector-effect="non-scaling-stroke" d="${spark(s.id)}"/></svg>
-  <div class="rgw"><input type="range" class="rg" id="rg-${s.id}" data-sid="${s.id}" min="0" max="${rgMax(s)}" value="${Math.min(rgV[s.id]||0,rgMax(s))}"><div class="rgl"><span class="sub">Можеш купити до <b id="rm-${s.id}">${rgMax(s)}</b> шт</span><span class="sub" id="rt-${s.id}"></span></div></div>
-  <div class="btns" style="display:grid;margin-top:8px"><button class="btn" data-act="sb" id="rb-${s.id}" data-id="${s.id}:0">Купити</button></div>
-  <div class="btns ib2"><button class="btn ghost" data-act="sl" data-id="${s.id}" id="sl-${s.id}">Продати 1</button><button class="btn ghost" data-act="ss" data-id="${s.id}" id="ss-${s.id}">Продати все</button></div></div>`});
- return html}
+function rInv(){const H=STK.filter(s=>S.st[s.id]?.n),pv=H.reduce((a,s)=>a+S.st[s.id].n*price(s.id),0),cost=H.reduce((a,s)=>a+S.st[s.id].n*S.st[s.id].avg,0),pl=pv-cost,own=k=>STK.filter(s=>s.k===k&&S.st[s.id]?.n).length;
+ const best=H.slice().sort((a,b)=>(price(b.id)/S.st[b.id].avg)-(price(a.id)/S.st[a.id].avg)),w=S.wave&&Date.now()<S.wave.until?S.wave:null;
+ let html=`<h2>Інвестиції</h2>`;
+ if(w)html+=`<div class="wave ${w.k==='bull'||w.k==='pump'?'u':'d'}"><b>${w.k==='bull'||w.k==='pump'?'▲':'▼'} ${WV[w.k][0]}</b><span>${WV[w.k][1]} · ще <span id="wvt">${tm(w.until-Date.now())}</span></span></div>`;
+ html+=`<div class="card pf"><div class="row"><div class="grow"><div class="sub">Мій портфель</div><div class="pfv" id="pv">${fmt(pv)}</div>
+  <div class="sub">Прибуток: <span id="ppl" class="${pl>=0?'u':'d'}">${pl>=0?'+':'−'}${fmt(Math.abs(pl))}${cost?` (${(pl/cost*100).toFixed(1)}%)`:''}</span></div>
+  <div class="sub">Дивіденди: <b id="pdv">${fmt(divRate())}/год</b>${S.divTot?` · отримано ${fmt(S.divTot)}`:''}</div></div>${donut()}</div>
+  ${H.length?`<div class="bw"><div><span class="sub">Найкраща</span><b class="u">${best[0].t||best[0].id} ${((price(best[0].id)/S.st[best[0].id].avg-1)*100).toFixed(1)}%</b></div>${H.length>1?`<div><span class="sub">Найгірша</span><b class="${price(best[best.length-1].id)>=S.st[best[best.length-1].id].avg?'u':'d'}">${best[best.length-1].t||best[best.length-1].id} ${((price(best[best.length-1].id)/S.st[best[best.length-1].id].avg-1)*100).toFixed(1)}%</b></div>`:''}</div>`:`<p class="hint" style="margin:8px 0 0">Портфель порожній — обери акцію чи монету нижче.</p>`}</div>`;
+ const N=(S.news||[]).slice(0,3);
+ if(N.length)html+=`<div class="card nws"><div class="nm" style="margin-bottom:4px">Новини ринку</div>${N.map(n=>{const s=STK.find(x=>x.id===n.id),act=TR[n.id]&&Date.now()<TR[n.id].until;return`<div class="nw tap" data-act="open" data-id="k:${n.id}"><span class="${n.up?'u':'d'}">${n.up?'▲':'▼'}</span><div class="grow">${n.t}<div class="sub">${ago(n.at)}${act?' · <em>діє зараз</em>':''}</div></div></div>`}).join('')}</div>`;
+ html+=`<div class="seg"><button data-act="ic" data-id="s" class="${invCat==='s'?'on':''}">Акції${own('s')?' · '+own('s'):''}</button><button data-act="ic" data-id="c" class="${invCat==='c'?'on':''}">Криптовалюта${own('c')?' · '+own('c'):''}</button></div>
+ <p class="hint">${invCat==='s'?'Акції: спокійні ціни, платять дивіденди щогодини.':'Криптовалюта: ціни скачуть сильно — можна швидко заробити або втратити. Дивідендів нема.'} Натисни, щоб відкрити графік і купити.</p><div class="card lst">`;
+ STK.filter(s=>s.k===invCat).forEach(s=>{const h=S.st[s.id];html+=`<div class="ar tap" data-act="open" data-id="k:${s.id}">${tkb(s)}<div class="grow"><div class="nm2">${s.n}</div><div class="sub">${h?.n?`<em>у тебе ${h.n} шт</em>`:s.d}${DY[s.id]?` · ${(DY[s.id]*100).toFixed(1)}%/год`:''}</div></div>
+  <svg class="msp" viewBox="0 0 80 30" preserveAspectRatio="none"><path id="sv-${s.id}" fill="none" stroke-width="2" vector-effect="non-scaling-stroke" d=""/></svg>
+  <div class="px"><div id="sp-${s.id}"></div><div class="sub ch" id="sc-${s.id}"></div></div></div>`});
+ return html+'</div>'}
+const ago=t=>{const m=Math.floor((Date.now()-t)/60e3);return m<1?'щойно':m<60?m+' хв тому':Math.floor(m/60)+' год тому'};
+function msp(id){const a=CD[id].m.map(c=>c[3]),mn=Math.min(...a),mx=Math.max(...a),r=mx-mn||1;return 'M'+a.map((p,i)=>`${(i/(a.length-1)*80).toFixed(1)},${(27-(p-mn)/r*24).toFixed(1)}`).join('L')}
 const rgV={};
 const rgMax=s=>Math.max(0,Math.floor(S.m/price(s.id)));
 function rgUpd(s){const r=$('rg-'+s.id);if(!r)return;const mx=rgMax(s);r.max=mx;let n=Math.min(+r.value,mx);r.value=n;rgV[s.id]=n;
@@ -792,16 +873,24 @@ function rgUpd(s){const r=$('rg-'+s.id);if(!r)return;const mx=rgMax(s);r.max=mx;
 document.addEventListener('input',e=>{const k=e.target.closest('.bk');if(k){const x=SP('bank'),v=+k.value;x[k.dataset.k]=v;k.style.setProperty('--p',(v-k.min)/(k.max-k.min)*100+'%');
   $('bkLv').textContent=bkL()+'%';$('bkDv').textContent=bkD()+'%';$('bkC').textContent=bkCli();$('bkMg').textContent=(bkL()-bkD())+'%';$('bkM').textContent='×'+bankM().toFixed(2).replace('.',',');clearTimeout(save.t);save.t=setTimeout(save,500);return}
  const r=e.target.closest('.rg');if(!r)return;rgUpd(STK.find(x=>x.id===r.dataset.sid))});
-function updInv(){if(tab!=='inv')return;let pv=0;
- STK.forEach(s=>{const p=price(s.id),a=PX[s.id],ch=(p/a[0]-1)*100,h=S.st[s.id]||{n:0,avg:0};pv+=h.n*p;
-  if(!$('sp-'+s.id))return;
-  $('sp-'+s.id).textContent=pf(p);
+function updInv(){if(DET&&DET.startsWith('k:'))updK(DET.slice(2));if(tab!=='inv')return;
+ const H=STK.filter(s=>S.st[s.id]?.n),pv=H.reduce((a,s)=>a+S.st[s.id].n*price(s.id),0),cost=H.reduce((a,s)=>a+S.st[s.id].n*S.st[s.id].avg,0),pl=pv-cost;
+ if($('pv')){$('pv').textContent=fmt(pv);const e=$('ppl');e.textContent=(pl>=0?'+':'−')+fmt(Math.abs(pl))+(cost?` (${(pl/cost*100).toFixed(1)}%)`:'');e.className=pl>=0?'u':'d';$('pdv').textContent=fmt(divRate())+'/год'}
+ const wt=$('wvt');if(wt&&S.wave)wt.textContent=tm(S.wave.until-Date.now());
+ STK.forEach(s=>{if(!$('sp-'+s.id))return;const ch=chg(s.id,'m');$('sp-'+s.id).textContent=pf(price(s.id));
   const c=$('sc-'+s.id);c.textContent=(ch>=0?'+':'')+ch.toFixed(1)+'%';c.className='sub ch '+(ch>=0?'u':'d');
-  const pth=$('sv-'+s.id),sp=spark(s.id),ar=$('sa-'+s.id);pth.setAttribute('d',sp);pth.setAttribute('stroke',ch>=0?'var(--up)':'var(--dn)');if(ar){ar.setAttribute('d',sp+'L300,46L0,46Z');ar.setAttribute('fill',ch>=0?'var(--up)':'var(--dn)')}
-  $('sh-'+s.id).textContent=h.n?`у тебе ${qf(s,h.n)} шт · ${(p>=h.avg?'+':'')}${fmt(h.n*(p-h.avg))}`:'немає';
-  $('ss-'+s.id).disabled=!h.n;
-  $('sl-'+s.id).disabled=!h.n;rgUpd(s)});
- $('pv').textContent=fmt(pv)}
+  const pth=$('sv-'+s.id);pth.setAttribute('d',msp(s.id));pth.setAttribute('stroke',ch>=0?'var(--up)':'var(--dn)')})}
+let lastP={};
+function updK(id){const s=STK.find(x=>x.id===id);if(!s||!$('dp-'+id))return;const p=price(id),e=$('dp-'+id);
+ if(lastP[id]!==undefined&&p!==lastP[id]){e.classList.remove('fu','fd');void e.offsetWidth;e.classList.add(p>lastP[id]?'fu':'fd')}lastP[id]=p;e.textContent=pf(p);
+ const ch=chg(id,TF),c=$('dc-'+id);c.textContent=(ch>=0?'▲ +':'▼ ')+ch.toFixed(2)+'%';c.className='dch '+(ch>=0?'u':'d');
+ $('dch-'+id).innerHTML=chartSVG(id,TF);
+ const h=S.st[id];if($('dh-'+id)){$('dh-'+id).innerHTML=kStats(s)}
+ rgUpd(s)}
+function kStats(s){const h=S.st[s.id],p=price(s.id),st=(a,b)=>`<div class="st"><div class="sub">${a}</div><div>${b}</div></div>`;
+ const pl=h?.n?h.n*(p-h.avg):0;
+ return st('У тебе',h?.n?h.n+' шт':'—')+st('Вартість',h?.n?fmt(h.n*p):'—')+st('Сер. ціна купівлі',h?.n?pf(h.avg):'—')+st('Прибуток',h?.n?`<span class="${pl>=0?'u':'d'}">${pl>=0?'+':'−'}${fmt(Math.abs(pl))} (${((p/h.avg-1)*100).toFixed(1)}%)</span>`:'—')
+  +st('Дивіденди',DY[s.id]?(DY[s.id]*100).toFixed(1)+'% / год'+(h?.n?` · ${fmt(h.n*p*DY[s.id])}`:''):'немає')+st('Ризик',volL(s.v))}
 
 let astCat='Авто';
 const CATS=[['Авто','Авто'],['Нерухомість','Житло'],['Яхти','Яхти'],['Авіація','Авіація'],['Розкіш','Розкіш'],['Острови','Острови']];
@@ -903,6 +992,17 @@ function renderDet(){if(!DET)return;const [t,id]=DET.split(':');let h='';
  const specs=sp=>sp?`<div class="cat">Характеристики</div><div class="spec">${sp.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`:'';
  const img=src=>src?`<div class="dimg"><img src="${src}" alt=""></div>`:'';
  const st=(a,b)=>`<div class="st"><div class="sub">${a}</div><div>${b}</div></div>`;
+ if(t==='k'){const s=STK.find(x=>x.id===id),act=TR[id]&&Date.now()<TR[id].until,nw=(S.news||[]).find(n=>n.id===id);lastP[id]=undefined;
+  h=`<div class="dpad"><div class="row" style="gap:12px">${tkb(s)}<div class="grow"><div class="sub">${s.k==='c'?'Криптовалюта':'Акція'} · ${s.t||s.id}</div><h3 style="margin:2px 0 0">${s.n}</h3></div></div>
+  <div class="dpx"><div class="dpv" id="dp-${id}">${pf(price(id))}</div><div class="dch" id="dc-${id}"></div></div>
+  <div class="seg tfs">${[['m','1 година'],['d','24 години'],['w','7 днів']].map(([k,l])=>`<button data-act="tf" data-id="${k}" class="${TF===k?'on':''}">${l}</button>`).join('')}</div>
+  <div class="chw" id="dch-${id}">${chartSVG(id,TF)}</div>
+  ${act&&nw?`<div class="nwb ${nw.up?'u':'d'}">${nw.up?'▲':'▼'} ${nw.t}<div class="sub">новина діє зараз — ціна ${nw.up?'росте':'падає'}</div></div>`:''}
+  <div class="stats3" id="dh-${id}">${kStats(s)}</div>
+  <p class="hint" style="margin:10px 0 4px">${s.d[0].toUpperCase()+s.d.slice(1)}.${DY[id]?' Дивіденди нараховуються щосекунди й виплачуються раз на годину.':''}</p>
+  <div class="rgw"><input type="range" class="rg" id="rg-${id}" data-sid="${id}" min="0" max="${rgMax(s)}" value="0"><div class="rgl"><span class="sub">Можеш купити до <b id="rm-${id}">${rgMax(s)}</b> шт</span><span class="sub" id="rt-${id}"></span></div></div>
+  <div class="btns" style="display:grid;margin-top:8px"><button class="btn" data-act="sb" id="rb-${id}" data-id="${id}:0">Купити</button></div>
+  <div class="btns ib2"><button class="btn ghost" data-act="sl" data-id="${id}" ${S.st[id]?.n?'':'disabled'}>Продати 1</button><button class="btn ghost" data-act="ss" data-id="${id}" ${S.st[id]?.n?'':'disabled'}>Продати все</button></div></div>`}
  if(t==='a'){const x=AST.find(a=>a.id===id),own=S.as[id],l=upL(x);
   h=`${img(PH[id])}<div class="dpad"><div class="sub">${x.k}</div><h3 class="dt">${x.n}${own?' <span class="tag">твій</span>':''}</h3><div class="dprice">${fmt(x.c)}</div>
   <div class="stats">${st('Бонус до доходу','+'+pct(astB(x))+'%')}${st('Рівень',own?l+' / 5':'—')}${st('Ціна продажу',own?fmt(sellP(x)):'—')}</div>
@@ -933,7 +1033,7 @@ function renderDet(){if(!DET)return;const [t,id]=DET.split(':');let h='';
   ${exBox(b)}<div class="btns col">${exRun(b)?'':exNeed(b)?`<button class="btn gold" data-act="ex" data-id="${id}" data-cost="${exCost(b)}">Розширити бізнес · ${fmt(exCost(b))} · ${tm(exDur(b))}</button>`:`<button class="btn" data-act="bb" data-id="${id}" data-cost="${cost}">Купити +${n} · ${fmt(cost)}</button>`}
   ${l&&!mg?`<button class="btn gold" data-act="mg" data-id="${id}" data-cost="${mgCost(b)}">Найняти менеджера · ${fmt(mgCost(b))}</button>`:''}
   ${tx&&tx.a>0?`<button class="btn ${frozen(b)?'red':'ghost'}" data-act="tp" data-id="${id}" data-cost="${taxPay(b)}">Сплатити податок · ${fmt(taxPay(b))}</button>`:''}</div>${spPanel(b)}</div>`}
- $('dbody').innerHTML=h;upd()}
+ $('dbody').innerHTML=h;if(t==='k')updK(id);upd()}
 
 function rMrg(){const done=MRG.filter(m=>S.mrg[m.id]).length;
  let html=`<h2>Бізнес</h2>${subSw()}<p class="hint">Об'єднуй два бізнеси в холдинг: обидва мають бути ${MLV}+ рівня. Після злиття <b style="color:var(--gold)">дохід обох ×2</b> назавжди. Холдингів: ${done} з ${MRG.length}.</p>`;
@@ -1032,6 +1132,9 @@ const A={
  q:id=>{S.q=id==='max'?'max':+id;render()},
  cat:id=>{astCat=id;render();scrollTo(0,0)},
  ic:id=>{invCat=id;render();scrollTo(0,0)},
+ nwo:()=>{const n=(S.news||[])[0];if(n)openDet('k:'+n.id)},
+ tinv:()=>{DET=null;$('det').hidden=true;tab='inv';render();scrollTo(0,0)},
+ tf:id=>{TF=id;renderDet()},
  open:id=>openDet(id),
  dclose:()=>{DET=null;$('det').hidden=true},
  close:()=>{$('modal').hidden=true},
@@ -1056,11 +1159,11 @@ const A={
  mg:id=>{const b=BIZ.find(x=>x.id===id),c=mgCost(b);if(S.m<c||S.mg[id])return;S.m-=c;S.mg[id]=1;snd('mg');confetti(30);
   toast(`Менеджер у «${b.n}»: дохід ×2`);render()},
  sb:id=>{const[k,q]=id.split(':'),st=STK.find(x=>x.id===k),p=price(k),n=+q;if(S.m<n*p)return;
-  const h=S.st[k]||{n:0,avg:0};h.avg=(h.avg*h.n+p*n)/(h.n+n);h.n+=n;S.st[k]=h;S.m-=n*p;rgV[k]=0;{const r=$('rg-'+k);if(r)r.value=0}S.inv=true;snd('buy');toast(`Куплено ${n} шт ${st.n} за ${fmt(n*p)}`);updInv();upd()},
+  const h=S.st[k]||{n:0,avg:0};h.avg=(h.avg*h.n+p*n)/(h.n+n);h.n+=n;S.st[k]=h;S.m-=n*p;rgV[k]=0;{const r=$('rg-'+k);if(r)r.value=0}S.inv=true;snd('buy');setTimeout(render,0);toast(`Куплено ${n} шт ${st.n} за ${fmt(n*p)}`);updInv();upd()},
  sl:id=>{const h=S.st[id];if(!h||!h.n)return;const p=price(id),pl=p-h.avg;S.m+=p;if(pl>0)S.earned+=pl;h.n-=1;if(!h.n)delete S.st[id];snd(pl>=0?'sell':'bad');
   toast(`Продано 1 шт за ${pf(p)} (${pl>=0?'+':'-'}${fmt(Math.abs(pl))})`);updInv();upd()},
  ss:id=>{const h=S.st[id];if(!h||!h.n)return;const p=price(id),g=h.n*p,pl=h.n*(p-h.avg);S.m+=g;if(pl>0)S.earned+=pl;snd(pl>=0?'sell':'bad');
-  toast(`Продано на ${fmt(g)} (${pl>=0?'прибуток':'збиток'} ${fmt(Math.abs(pl))})`);delete S.st[id];updInv();upd()},
+  toast(`Продано на ${fmt(g)} (${pl>=0?'прибуток':'збиток'} ${fmt(Math.abs(pl))})`);delete S.st[id];render();upd()},
  ab:id=>{const x=AST.find(a=>a.id===id);if(S.m<x.c)return;S.m-=x.c;S.as[id]=1;snd('mg');confetti(40);toast(`${x.n} — твій! +${x.b}% до доходу`);render()},
  as:id=>{const x=AST.find(a=>a.id===id);S.m+=sellP(x);delete S.as[id];delete S.up[id];snd('sell');render()},
  au:id=>{const x=AST.find(a=>a.id===id),l=upL(x),c=upCost(x);if(!S.as[id]||l>=5||S.m<c)return;S.m-=c;S.up[id]=l+1;snd('mg');confetti(25);
@@ -1083,14 +1186,14 @@ const A={
  reset:()=>modal('Почати заново?','Весь прогрес буде видалено назавжди: гроші, бізнеси, менеджери, акції, активи й вплив.',[['Скасувати','close','ghost'],['Видалити','doReset','red']]),
  pres:()=>{const g=fsGain();if(!g)return;modal('Продати імперію?',`Ти отримаєш +${g} акцій засновника (разом ${S.fs+g}, бонус +${Math.round((S.fs+g)*FSB*100)}% до доходу назавжди). Гроші, бізнеси, активи, інвестиції й вплив обнуляться.`,[['Скасувати','close','ghost'],['Продати й почати','doPres','gold']])},
  doPres:()=>{const g=fsGain();if(!g)return;const K={snd:S.snd,ach:S.ach,rv:S.rv,qi:S.qi,fs:S.fs+g,pc:S.pc+1,taps:S.taps,earned:S.earned,play:S.play,taxPaid:S.taxPaid,daily:S.daily};
-  S=Object.assign(fresh(),K,{seen:true,lvMax:0});PX=Object.fromEntries(STK.map(s=>[s.id,[s.p]]));seedPX();save();$('modal').hidden=true;DET=null;$('det').hidden=true;tab='home';render();snd('boss');confetti(140);
+  S=Object.assign(fresh(),K,{seen:true,lvMax:0});PX=Object.fromEntries(STK.map(s=>[s.id,[s.p]]));seedPX();CD={};initCD();save();$('modal').hidden=true;DET=null;$('det').hidden=true;tab='home';render();snd('boss');confetti(140);
   notify('Нова імперія!',`У тебе ${S.fs} акцій засновника: +${Math.round(S.fs*FSB*100)}% до доходу назавжди. Удачі!`)},
- doReset:()=>{const sn=S.snd;S=fresh();S.seen=true;S.snd=sn;PX=Object.fromEntries(STK.map(s=>[s.id,[s.p]]));seedPX();save();$('modal').hidden=true;tab='home';render()}};
+ doReset:()=>{const sn=S.snd;S=fresh();S.seen=true;S.snd=sn;PX=Object.fromEntries(STK.map(s=>[s.id,[s.p]]));seedPX();CD={};initCD();save();$('modal').hidden=true;tab='home';render()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;A[b.dataset.act]?.(b.dataset.id);clearTimeout(save.t);save.t=setTimeout(save,300)});
 
 /* ---------- ВИПАДКОВІ ПОДІЇ ---------- */
-function shockC(k){STK.filter(s=>s.k==='c').forEach(s=>{const a=PX[s.id];a.push(Math.max(s.p*.15,price(s.id)*(1+k*(.7+Math.random()*.6))));if(a.length>60)a.shift()});updInv()}
-function shock(k){STK.forEach(s=>{const a=PX[s.id];a.push(Math.max(s.p*.15,price(s.id)*(1+k*(.7+Math.random()*.6))));if(a.length>60)a.shift()});updInv()}
+function shockC(k){STK.filter(s=>s.k==='c').forEach(s=>{const a=PX[s.id];a.push(Math.max(s.p*.15,price(s.id)*(1+k*(.7+Math.random()*.6))));if(a.length>60)a.shift();cTick(s,price(s.id))});updInv()}
+function shock(k){STK.forEach(s=>{const a=PX[s.id];a.push(Math.max(s.p*.15,price(s.id)*(1+k*(.7+Math.random()*.6))));if(a.length>60)a.shift();cTick(s,price(s.id))});updInv()}
 const EV=[
  ()=>{S.boost=Date.now()+60e3;snd('ev');return['Вірусна реклама','Про твої бізнеси заговорили в соцмережах. Дохід ×2 протягом 60 секунд!']},
  ()=>{if(!BIZ.some(frozen))return null;const cut=Math.min(.8,auth()/500),x=Math.floor(S.m*.08*(1-cut));S.m-=x;snd('bad');
@@ -1132,7 +1235,9 @@ setInterval(()=>{const t=performance.now(),dt=Math.min((t-t0)/1000,1);t0=t;S.pla
  if(S.debt>0){const x=Math.min(S.debt,inc/2);S.debt-=x;inc-=x;if(S.debt<.01){S.debt=0;toast('Борг інвестору погашено');if(tab==='home')render()}}
  earn(inc);upd()},200);
 setInterval(()=>{STK.forEach(s=>{const a=PX[s.id],p=price(s.id);
-  let np=p*(1+(Math.random()*2-1)*s.v)+(s.p*1.02-p)*.01;a.push(Math.max(s.p*.15,np));if(a.length>60)a.shift()});updInv()},2000);
+  const d=drift(s);let np=p*(1+(Math.random()*2-1)*s.v+d)+(s.p*1.02-p)*(d?.002:.01);np=Math.max(s.p*.15,np);a.push(np);if(a.length>60)a.shift();cTick(s,np)});updInv()},2000);
+setInterval(()=>{newsTick();waveTick()},5000);
+{let dt0=Date.now();setInterval(()=>{const n=Date.now();divTick((n-dt0)/1000);dt0=n},1000)}
 const told={};
 setInterval(()=>{ACH.forEach(([id,t,f])=>{if(!S.ach[id]&&f()){S.ach[id]=1;toast('Досягнення: '+t);if(tab==='me')render()}});
  BLK.forEach(b=>{if(ready(b)&&!told[b.id]&&S.blk[b.id]>S.last-5e3){told[b.id]=1;if(Date.now()-S.blk[b.id]<3e3){snd('boss');confetti(70);toast(`${b.n} у гаражі! +${b.a} авторитету`);if(tab==='pow')render()}}});
@@ -1149,7 +1254,8 @@ addEventListener('pagehide',save);addEventListener('beforeunload',save);addEvent
 /* ---------- СТАРТ ---------- */
 Object.keys(S.mrg).forEach(k=>{if(!MRG.some(m=>m.id===k))delete S.mrg[k]});
 S.lvMax=Math.max(S.lvMax,level());
-exTick();spTick();taxTick();
+initCD();exTick();spTick();taxTick();
+{const aw=Math.min((Date.now()-S.last)/1000,offCap()*3600);if(aw>0)S.divA=(S.divA||0)+divRate()*aw/3600}
 render();
 const away=Math.min((Date.now()-S.last)/1000,offCap()*3600),off=ipsBase()*away;
 if(!S.seen){S.seen=true;notify('Вітаємо в Skyline Mogul!','У тебе $10 000. Купи перший бізнес у вкладці «Бізнес», тисни на монету й рости від новачка до володаря світу. Прогрес зберігається автоматично.',null,12000)}
