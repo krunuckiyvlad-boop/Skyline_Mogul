@@ -558,7 +558,7 @@ const opCh=o=>Math.min(.95,o[3]+.05*cL('jud')+.01*S.gd);
 const tkB=()=>Object.keys(S.tk||{}).length*.02;
 const tkCost=w=>w*.3,tkDur=i=>Math.min(5*3600e3,30*60e3*1.25**i);
 function pwRun(k){return k==='op'?S.opr:S.tkr}
-function pwTimer(k,label){const r=pwRun(k);if(!r)return'';return`<div class="exb"><div class="grow"><div class="sub">${label}</div><div class="bar"><i id="pwbar-${k}" style="width:${pDone(r.e,r.d)}"></i></div></div><b id="pwt-${k}" class="ext">${tm(r.e-Date.now())}</b><button class="btn ad" id="pwa-${k}" data-act="pwad" data-id="${k}">${r.e-Date.now()<=10*60e3?'▶ Завершити':'▶ −50% часу'}</button></div>`}
+function pwTimer(k,label){const r=pwRun(k);if(!r)return'';return`<div class="exb"><div class="grow"><div class="sub">${label}</div><div class="bar"><i id="pwbar-${k}" style="width:${pDone(r.e,r.d)}"></i></div></div><b id="pwt-${k}" class="ext">${tm(r.e-Date.now())}</b><button class="btn ad" id="pwa-${k}" data-act="pwad" data-id="${k}">▶ Завершити</button></div>`}
 function pwTick(){const now=Date.now();let ch=0;
  if(S.opr&&now>=S.opr.e){const o=OPS.find(x=>x[0]===S.opr.k),ok=Math.random()<S.opr.ch;
   if(ok){earn(S.opr.rw);S.ab+=o[6];S.opOk=(S.opOk||0)+1;snd('boss');confetti(70);notify('Угода успішна!',`${o[1]}: +${fmt(S.opr.rw)} і +${o[6]} авторитету.`)}
@@ -809,7 +809,7 @@ function rHome(){const l=level(),nx=LV[l+1],cur=LV[l][0],H=HOMES[l],NH=HOMES[l+1
 
 const subSw=()=>{const n=taxBills().length,rm=MRG.filter(m=>!S.mrg[m.id]&&lv(BIZ.find(x=>x.id===m.a))>=MLV&&lv(BIZ.find(x=>x.id===m.b))>=MLV).length;return`<div class="seg"><button data-act="tab" data-id="biz" class="${tab==='biz'?'on':''}">Бізнеси</button><button data-act="tab" data-id="mrg" class="${tab==='mrg'?'on':''}">Злиття${rm?' · '+rm:''}</button><button data-act="tab" data-id="tax" class="${tab==='tax'?'on':''}">Податки${n?' · '+n:''}</button></div>`};
 const exAdL=b=>'▶ Завершити';
-function spTimer(id,label){const r=spRun(id);if(!r)return'';return`<div class="exb"><div class="grow"><div class="sub">${label}</div><div class="bar"><i id="spbar-${id}" style="width:${pDone(r.e,r.d)}"></i></div></div><b id="spt-${id}" class="ext">${tm(r.e-Date.now())}</b><button class="btn ad" id="spa-${id}" data-act="spad" data-id="${id}">${SP(id).capT||r.e-Date.now()<=10*60e3?'▶ Завершити':'▶ −50% часу'}</button></div>`}
+function spTimer(id,label){const r=spRun(id);if(!r)return'';return`<div class="exb"><div class="grow"><div class="sub">${label}</div><div class="bar"><i id="spbar-${id}" style="width:${pDone(r.e,r.d)}"></i></div></div><b id="spt-${id}" class="ext">${tm(r.e-Date.now())}</b><button class="btn ad" id="spa-${id}" data-act="spad" data-id="${id}">▶ Завершити</button></div>`}
 const uth=k=>PH['u_'+k]?`<img class="uth" src="${PH['u_'+k]}" alt="">`:'';
 function spPanel(b){const st=(a,b)=>`<div class="st"><div class="sub">${a}</div><div>${b}</div></div>`;const id=b.id,l=lv(b);if(!l||!(SPU[id]||['bank','tech','space'].includes(id)))return'';
  let h=`<div class="sph">`;
@@ -1051,7 +1051,7 @@ function rMe(){const l=level();
  <div class="card"><div class="nm" style="margin-bottom:4px">Досягнення · ${Object.keys(S.ach).length}/${ACH.length}</div>
  ${ACH.map(([id,t])=>`<div class="ach"><span class="dot ${S.ach[id]?'on':''}">${S.ach[id]?'✓':''}</span><span>${t}</span></div>`).join('')}</div>
  <button class="btn red" style="width:100%" data-act="reset">Почати гру заново</button>
- <div class="sub" style="text-align:center;margin:14px 0 4px"><a href="https://krunuckiyvlad-boop.github.io/Skyline_Mogul/privacy.html" target="_blank" rel="noopener" style="color:var(--gold)">Політика конфіденційності</a> · Skyline Mogul v1.0</div>`}
+ <div class="sub" style="text-align:center;margin:14px 0 4px"><a href="https://krunuckiyvlad-boop.github.io/Skyline_Mogul/privacy.html" target="_blank" rel="noopener" style="color:var(--gold)">Політика конфіденційності</a> · Skyline Mogul v1.1</div>`}
 
 /* ---------- СТОРІНКА ПРЕДМЕТА: характеристики ---------- */
 const SPEC={
@@ -1248,8 +1248,8 @@ $('ips').textContent=fmt(ips(),1)+'/с';$('nw').textContent=fmt(nw());
  const tv=$('tv');if(tv)tv.textContent=fmt(tapVal());
  {const b=$('tcbar');if(b){b.style.width=Math.min(100,S.tc/tapNeed()*100)+'%';$('tctx').textContent=fmt(Math.min(S.tc,tapNeed()))+' / '+fmt(tapNeed());$('tupB').disabled=!tapReady()}}
  BIZ.forEach(b=>{const t=S.exT[b.id];if(!t)return;const e=$('ext-'+b.id);if(e)e.textContent=tm(t-Date.now());const xa=$('exa-'+b.id);if(xa)xa.textContent=exAdL(b);const br=$('exbar-'+b.id),D=(S.exD&&S.exD[b.id])||exDur(b);if(br)br.style.width=Math.min(100,(1-(t-Date.now())/D)*100)+'%'});
- ['logi','pc','air','tech','space'].forEach(id=>{const r=spRun(id),e=$('spt-'+id);if(!r||!e)return;e.textContent=tm(r.e-Date.now());$('spbar-'+id).style.width=Math.min(100,(1-(r.e-Date.now())/r.d)*100)+'%';$('spa-'+id).textContent=SP(id).capT||r.e-Date.now()<=10*60e3?'▶ Завершити':'▶ −50% часу'});
- ['op','tk'].forEach(k=>{const r=pwRun(k),e=$('pwt-'+k);if(!r||!e)return;e.textContent=tm(r.e-Date.now());$('pwbar-'+k).style.width=Math.min(100,(1-(r.e-Date.now())/r.d)*100)+'%';$('pwa-'+k).textContent=r.e-Date.now()<=10*60e3?'▶ Завершити':'▶ −50% часу'});
+ ['logi','pc','air','tech','space'].forEach(id=>{const r=spRun(id),e=$('spt-'+id);if(!r||!e)return;e.textContent=tm(r.e-Date.now());$('spbar-'+id).style.width=Math.min(100,(1-(r.e-Date.now())/r.d)*100)+'%';$('spa-'+id).textContent='▶ Завершити'});
+ ['op','tk'].forEach(k=>{const r=pwRun(k),e=$('pwt-'+k);if(!r||!e)return;e.textContent=tm(r.e-Date.now());$('pwbar-'+k).style.width=Math.min(100,(1-(r.e-Date.now())/r.d)*100)+'%';$('pwa-'+k).textContent='▶ Завершити'});
  document.querySelectorAll('[data-bb]').forEach(e=>{const b=BIZ.find(x=>x.id===e.dataset.bb);const t=bbLbl(b);if(e.textContent!==tr(t))e.textContent=t;e.classList.toggle('on',bbOn(b))});
  const ta=$('tadT');if(ta)ta.textContent=tapAd()?'Кліки ×2 · '+tm(S.tapx-Date.now()):'▶ Реклама · кліки ×2 на 1 хв';
  const lb=$('lvbar');if(lb){const l=level(),nx=LV[l+1];if(nx)lb.style.width=Math.min(100,(nw()-LV[l][0])/(nx[0]-LV[l][0])*100)+'%'}}
@@ -1306,12 +1306,12 @@ const A={
   S.m-=c;x.run={k,e:Date.now()+p[2],d:p[2]};snd('mg');toast(`Розробка «${p[1]}» почалася — ${tm(p[2])}`);render()},
  sm:k=>{const b=BIZ.find(x=>x.id==='space'),x=SP('space'),m=SMS.find(q=>q[0]===k),c=hrInc(b)*m[4];if(x.run||S.m<c)return;
   S.m-=c;x.run={k,e:Date.now()+m[2],d:m[2],rw:hrInc(b)*m[5]};snd('mg');toast(`Підготовка «${m[1]}» почалася — ${tm(m[2])}`);render()},
- spad:id=>{if(!spRun(id))return;showAd(()=>{const x=SP(id),o=x.capT?'capT':'run';const e=o==='capT'?x.capT:x.run&&x.run.e;if(!e)return;const left=e-Date.now(),ne=Date.now()+(o==='capT'||left<=10*60e3?0:left/2);
-  if(o==='capT')x.capT=ne;else x.run.e=ne;spTick();toast(o==='capT'||left<=10*60e3?'Дякуємо за перегляд! Готово':'Дякуємо за перегляд! Час скорочено вдвічі');render()})},
+ spad:id=>{if(!spRun(id))return;showAd(()=>{const x=SP(id),o=x.capT?'capT':'run';const e=o==='capT'?x.capT:x.run&&x.run.e;if(!e)return;const ne=Date.now();
+  if(o==='capT')x.capT=ne;else x.run.e=ne;spTick();toast('Дякуємо за перегляд! Готово');render()})},
  opgo:k=>{const o=OPS.find(x=>x[0]===k),c=hrAll()*o[4];if(S.opr||S.m<c||auth()<o[7])return;S.m-=c;S.opr={k,e:Date.now()+o[2],d:o[2],rw:hrAll()*o[5],ch:opCh(o)};snd('mg');toast(`«${o[1]}» почалася — ${tm(o[2])}`);render()},
  tkgo:id=>{const x=RIV.find(r=>r[0]===id),i=RIV.indexOf(x),c=tkCost(x[3]);if(S.m<c){toast('Не вистачає грошей: потрібно '+fmt(c));return}if(S.tkr||!S.rv[id]||(S.tk||{})[id])return;S.m-=c;S.tkr={id,e:Date.now()+tkDur(i),d:tkDur(i)};snd('mg');toast(`Поглинання «${x[2]}» почалося — ${tm(tkDur(i))}`);render()},
  cngo:id=>{const c=CON.find(x=>x[0]===id),l=cL(id);if(l>=3)return;const cost=c[4][l];if(S.m<cost||auth()<c[3][l])return;S.m-=cost;S.con=S.con||{};S.con[id]=l+1;snd('lvl');confetti(40);toast(`${c[1]}: ${CONL[l]}!`);render()},
- pwad:k=>{if(!pwRun(k))return;showAd(()=>{const r=pwRun(k);if(!r)return;const left=r.e-Date.now();r.e=Date.now()+(left<=10*60e3?0:left/2);pwTick();toast(left<=10*60e3?'Дякуємо за перегляд! Готово':'Дякуємо за перегляд! Час скорочено вдвічі');render()})},
+ pwad:k=>{if(!pwRun(k))return;showAd(()=>{const r=pwRun(k);if(!r)return;r.e=Date.now();pwTick();toast('Дякуємо за перегляд! Готово');render()})},
  mg:id=>{const b=BIZ.find(x=>x.id===id),c=mgCost(b);if(S.m<c||S.mg[id])return;S.m-=c;S.mg[id]=1;snd('mg');confetti(30);
   toast(`Менеджер у «${b.n}»: дохід ×2`);render()},
  sb:id=>{const[k,q]=id.split(':'),st=STK.find(x=>x.id===k),p=price(k),n=+q;if(S.m<n*p)return;
